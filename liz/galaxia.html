@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Galaxia del Amor</title>
+<meta name="description" content="Galaxia del Amor en 3D con partículas turquesa, frases y música" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div id="app">
+<canvas id="galaxyCanvas" aria-label="Canvas de galaxia 3D" role="img"></canvas>
+<div id="overlay">
+<div id="centerMessage">
+<h2>TE AMO</h2>
+<img id="centerPhoto" src="pareja.jpg" alt="Foto" />
+</div>
+</div>
+<button id="toggleTextBtn" style="position:fixed;top:16px;right:16px;z-index:3;padding:10px 14px;border-radius:10px;border:1px solid rgba(64,224,208,0.6);background:rgba(0,20,26,0.6);color:#eafffb;font-weight:700;backdrop-filter:blur(6px);cursor:pointer;">Pausar letras</button>
+
+<!-- Panel de música de fondo (izquierda) -->
+<div id="musicControls" style="position:fixed;left:16px;bottom:16px;z-index:3;display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid rgba(64,224,208,0.6);background:rgba(0,20,26,0.6);color:#eafffb;backdrop-filter:blur(6px);">
+  <button id="prevTrack" title="Anterior" style="cursor:pointer">⏮️</button>
+  <button id="playPause" title="Reproducir/Pausar" style="cursor:pointer">▶️</button>
+  <button id="nextTrack" title="Siguiente" style="cursor:pointer">⏭️</button>
+  <select id="trackSelect" style="background:rgba(0,0,0,0.3);color:#eafffb;border:1px solid rgba(64,224,208,0.6);border-radius:8px;padding:4px 6px;"></select>
+  <input id="volume" type="range" min="0" max="1" step="0.01" value="0.35" title="Volumen" />
+</div>
+
+<!-- Panel de enlaces de música (derecha) -->
+<div id="musicLinks" style="position:fixed;right:16px;bottom:16px;z-index:3;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid rgba(64,224,208,0.6);background:rgba(0,20,26,0.6);color:#eafffb;backdrop-filter:blur(6px);">
+  <div style="font-weight:bold;text-align:center;margin-bottom:4px;color:#40E0D0;"> Jordy & Liz ❤️</div>
+  <div id="musicLinksList" style="display:flex;flex-direction:column;gap:6px;"></div>
+</div>
+<audio id="bgAudio" preload="none"></audio>
+</div>
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js" defer></script>
+<script src="./script.js" defer></script>
+</body>
+</html>

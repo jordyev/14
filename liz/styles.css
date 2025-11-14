@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+	margin: 0;
+	font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+	background: radial-gradient(1200px 800px at 50% 50%, #001018 0%, #00070d 55%, #000205 100%);
+	color: #e6f9f5;
+	overflow: hidden;
+}
+
+#app { position: relative; width: 100%; height: 100%; }
+#galaxyCanvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: grab; }
+#galaxyCanvas.dragging { cursor: grabbing; }
+
+#overlay { position: absolute; inset: 0; padding: 4vw; pointer-events: none; z-index: 2; }
+#phrases { position: absolute; inset: 0; }
+#phrases .phrase {
+	position: absolute;
+	color: #eafffb;
+	opacity: 0;
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: 0.3px;
+	max-width: 40vw;
+	padding: 4px 8px;
+	border-radius: 8px;
+	background: rgba(0, 14, 18, 0.45);
+	border: 1px solid rgba(64,224,208,0.25);
+	box-shadow: 0 2px 16px rgba(0,0,0,0.35), 0 0 14px rgba(64,224,208,0.25);
+	text-shadow: 0 1px 0 rgba(0,0,0,0.35), 0 0 12px rgba(64,224,208,0.25);
+	transition: transform 220ms ease, opacity 220ms ease, filter 220ms ease;
+	filter: saturate(1) contrast(1);
+	will-change: transform, opacity, filter;
+	word-wrap: break-word;
+	overflow-wrap: anywhere;
+}
+
+#centerMessage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; opacity: 0; transition: opacity 400ms ease, transform 400ms ease; }
+#centerMessage h2 { margin: 0 0 12px 0; color: #eafffb; letter-spacing: 1px; font-size: 38px; text-shadow: 0 2px 0 rgba(0,0,0,0.45), 0 0 16px rgba(64,224,208,0.5); }
+#centerMessage img { width: 240px; height: 240px; object-fit: cover; border-radius: 14px; box-shadow: 0 6px 28px rgba(0,0,0,0.5), 0 0 24px rgba(64,224,208,0.35); border: 1px solid rgba(64,224,208,0.35); }
+
+.zoomed #centerMessage { opacity: 1; transform: translate(-50%, -50%) scale(1.03); }
+.zoomed #phrases .phrase.visible { opacity: 0.98; }
+
+@media (max-width: 900px) {
+	#overlay { padding: 5vw; }
+	#phrases .phrase { max-width: 60vw; }
+	#centerMessage h2 { font-size: 32px; }
+	#centerMessage img { width: 200px; height: 200px; }
+}
+
+@media (max-width: 600px) {
+	#overlay { padding: 6vw; }
+	#phrases .phrase { max-width: 76vw; }
+	#centerMessage h2 { font-size: 26px; }
+	#centerMessage img { width: 170px; height: 170px; }
+}
